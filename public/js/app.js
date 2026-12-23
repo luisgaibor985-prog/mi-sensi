@@ -474,13 +474,13 @@ function renderResultsDashboard() {
   const defaultProfileName = `${specs.model} · ${modeData.modeName}`;
 
   const specChips = [
-    `<span class="spec-chip is-verified">${escapeHtml(specs.specsOrigin)}</span>`,
     `<span class="spec-chip">${specs.os === 'iphone' ? 'iPhone (iOS)' : 'Android'}</span>`,
     specs.screenInches ? `<span class="spec-chip">${escapeHtml(specs.screenInches)}"</span>` : '',
     specs.ppi ? `<span class="spec-chip">${escapeHtml(specs.ppi)} PPI</span>` : '',
     `<span class="spec-chip">${escapeHtml(specs.refreshRate)} Hz</span>`,
     specs.panelType ? `<span class="spec-chip">${escapeHtml(specs.panelType)}</span>` : '',
-    `<span class="spec-chip is-engine">${escapeHtml(data.meta?.engine || 'Calibrado')} · ${elapsedSec} s</span>`
+    `<span class="spec-chip is-verified">${escapeHtml(specs.specsOrigin)}</span>`,
+    `<span class="spec-chip is-engine">${elapsedSec} s</span>`
   ]
     .filter(Boolean)
     .join('');
@@ -1405,7 +1405,7 @@ async function hydrateBackendMetadata() {
       const health = await healthRes.json();
       const statusText = document.getElementById('engineStatusText');
       if (statusText) {
-        statusText.textContent = health.geminiConfigured ? 'Gemini + Web' : 'Web + Motor 0–200';
+        statusText.textContent = health.geminiConfigured ? 'En línea · Pro' : 'En línea';
       }
     }
     if (catalogRes.ok) {

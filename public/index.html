@@ -26,8 +26,8 @@
           <img src="/icons/icon-192.png?v=2" alt="Logo Mi Sensi" width="40" height="40" class="brand-logo-img" />
         </span>
         <span class="brand-copy">
-          <span class="brand-title">Mi <span class="accent-red">Sensi</span></span>
-          <span class="brand-subtitle">Free Fire · Escala 0–200</span>
+          <span class="brand-title">Mi Sensi</span>
+          <span class="brand-subtitle">Free Fire · 0–200</span>
         </span>
       </a>
 
@@ -64,9 +64,9 @@
 
       <div class="header-status">
         <span class="scale-pill">0–200</span>
-        <span class="engine-pill" id="engineStatusPill" title="Estado del motor de calibración">
+        <span class="engine-pill" id="engineStatusPill" title="Estado del servicio">
           <span class="status-dot"></span>
-          <span id="engineStatusText">Listo</span>
+          <span id="engineStatusText">En línea</span>
         </span>
       </div>
     </div>
@@ -82,17 +82,16 @@
           <form id="sensiForm" class="tactical-card form-card" novalidate>
             <div class="card-header">
               <div>
-                <span class="eyebrow">Paso 1 · Tu configuración</span>
-                <h1>Calibra tu <span class="accent-red">sensibilidad</span> real</h1>
+                <h1>Configura tu equipo</h1>
+                <p class="card-subline">Ajustes manuales en escala 0–200 según tu celular y modo.</p>
               </div>
-              <span class="fairplay-chip" title="100% manual y seguro">Juego limpio</span>
+              <span class="fairplay-chip" title="100% manual y seguro">100% manual</span>
             </div>
 
             <!-- 1. MODO DE JUEGO 2x2 -->
             <div class="form-block">
               <div class="field-head">
                 <label class="field-label">Modo de juego</label>
-                <span class="field-hint">Calibración real por modo</span>
               </div>
               <div class="mode-grid-2x2" id="modeGrid" role="radiogroup" aria-label="Modo de juego"></div>
             </div>
@@ -109,7 +108,7 @@
             <div class="form-block">
               <div class="field-head">
                 <label for="modelInput" class="field-label">Modelo del celular</label>
-                <span class="field-hint">Verificamos pantalla, PPI y Hz en la web</span>
+                <span class="field-hint">Pantalla, PPI y Hz</span>
               </div>
               <div class="input-wrap">
                 <input
@@ -196,7 +195,6 @@
             <div class="form-block">
               <div class="field-head">
                 <label class="field-label">Dedos en el HUD</label>
-                <span class="field-hint">Adapta posición del botón y vista previa</span>
               </div>
               <div class="segmented-3" id="fingersToggle" role="radiogroup" aria-label="Dedos en el HUD">
                 <button type="button" class="seg-btn is-active" data-fingers="2" role="radio" aria-checked="true">2 dedos</button>
@@ -208,8 +206,7 @@
             <!-- 7. PROBLEMA AL DISPARAR -->
             <div class="form-block">
               <div class="field-head">
-                <label class="field-label">Problema al disparar</label>
-                <span class="field-hint">Ajusta la curva inicial de levantamiento</span>
+                <label class="field-label">¿Qué pasa cuando disparas?</label>
               </div>
               <div class="issue-grid" id="issueGrid" role="radiogroup" aria-label="Problema al disparar"></div>
             </div>
@@ -222,7 +219,7 @@
             </button>
 
             <p class="form-footnote">
-              100% ajustes manuales dentro de Free Fire y opciones nativas del celular. Nunca pedimos cuenta ni contraseña.
+              Solo ajustes dentro del juego y opciones nativas. Sin APK, sin regedit y sin pedir tu cuenta.
             </p>
           </form>
         </aside>
@@ -231,34 +228,33 @@
         <section class="results-column" id="resultsRegion" aria-live="polite">
           <!-- INITIAL EMPTY STATE -->
           <div id="emptyResultsState" class="tactical-card empty-state-card">
-            <div class="empty-hero-icon">
-              <img src="/icons/icon-512.png?v=2" alt="Logo Mi Sensi" width="88" height="88" class="empty-logo-img" />
+            <div class="empty-hero-top">
+              <div class="empty-hero-icon">
+                <img src="/icons/icon-512.png?v=2" alt="Logo Mi Sensi" width="84" height="84" class="empty-logo-img" />
+              </div>
+              <div class="empty-hero-copy">
+                <h2>Elige tu celular y genera tu base</h2>
+                <p class="empty-desc">
+                  Selecciona un modo y escribe tu teléfono (o toca un modelo rápido). Calculamos las 6 miras en escala <strong>0–200</strong>, botón de disparo, técnica de arrastre y ajustes reales de tu marca.
+                </p>
+              </div>
             </div>
-            <h2>Listo para calibrar tu <span class="accent-red">equipo</span></h2>
-            <p class="empty-desc">
-              Elige tu modo, estilo de armas y celular a la izquierda (o toca uno de los chips rápidos). Consultamos especificaciones reales en la web y calibramos las 6 miras en la escala actual <strong>0–200</strong>.
-            </p>
-            <div class="empty-highlights">
-              <div class="highlight-item">
-                <span class="highlight-dot is-amber"></span>
-                <div>
-                  <strong>4 modos diferenciados</strong>
-                  <p>PvP ágil, Competitivo sin temblor, BR con Vista libre 360° y DECLA rápido.</p>
-                </div>
+            <div class="empty-specs-strip">
+              <div class="strip-cell">
+                <span class="strip-k">PvP / Salas</span>
+                <span class="strip-v">Botón 42–48% · Ágil</span>
               </div>
-              <div class="highlight-item">
-                <span class="highlight-dot is-teal"></span>
-                <div>
-                  <strong>Ajuste en vivo (+5 / -5)</strong>
-                  <p>Prueba en Modo Entrenamiento y corrige al instante si se queda en el pecho o se pasa.</p>
-                </div>
+              <div class="strip-cell">
+                <span class="strip-k">Competitivo</span>
+                <span class="strip-v">Botón 47–54% · Estable</span>
               </div>
-              <div class="highlight-item">
-                <span class="highlight-dot is-amber"></span>
-                <div>
-                  <strong>Cero humo ni mitos</strong>
-                  <p>Separamos ajustes reales de tu marca vs. mitos virales de TikTok y YouTube.</p>
-                </div>
+              <div class="strip-cell">
+                <span class="strip-k">Battle Royale</span>
+                <span class="strip-v">Botón 48–55% · 360°</span>
+              </div>
+              <div class="strip-cell">
+                <span class="strip-k">DECLA</span>
+                <span class="strip-v">Botón 44–50% · Corta-media</span>
               </div>
             </div>
           </div>
