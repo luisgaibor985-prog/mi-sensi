@@ -1,0 +1,20 @@
+{
+  "name": "mi-sensi",
+  "version": "1.0.0",
+  "description": "Mi Sensi — Calibrador manual de sensibilidad para Free Fire (escala 0–200) con IA Gemini y búsqueda web verificada",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

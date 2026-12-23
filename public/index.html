@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0E13" />
+  <title>Mi Sensi — Calibrador Free Fire (0–200)</title>
+  <meta name="description" content="Genera ajustes manuales de sensibilidad para Free Fire en escala 0–200 con especificaciones reales de tu celular, diferenciación por modo y análisis honesto Android/iPhone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- TOP HEADER (Desktop full nav + Mobile compact header) -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <a href="#generador" class="brand" id="brandHomeLink" aria-label="Mi Sensi Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#18202B" stroke="#F59E0B" stroke-width="2" />
+            <circle cx="18" cy="18" r="7.5" stroke="#14B8A6" stroke-width="2" />
+            <path d="M18 6V11.5M18 24.5V30M6 18H11.5M24.5 18H30" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#F59E0B" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Mi Sensi</span>
+          <span class="brand-subtitle">Free Fire · Escala 0–200</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-tab is-active" data-tab="generador">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="7" />
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Generador</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="perfiles">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Perfiles</span>
+          <span class="nav-count" id="desktopProfileCount">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="guia">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Guía Pro</span>
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <span class="scale-pill">0–200</span>
+        <span class="engine-pill" id="engineStatusPill" title="Estado del motor de calibración">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Listo</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="app-main">
+    <!-- TAB 1: GENERADOR -->
+    <section id="tab-generador" class="tab-panel is-active" aria-label="Generador de sensibilidad">
+      <div class="generator-grid">
+        <!-- LEFT COLUMN: FORMULARIO -->
+        <aside class="input-column">
+          <form id="sensiForm" class="tactical-card form-card" novalidate>
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Paso 1 · Tu configuración</span>
+                <h1>Calibra tu sensibilidad real</h1>
+              </div>
+              <span class="fairplay-chip" title="100% manual y seguro">Juego limpio</span>
+            </div>
+
+            <!-- 1. MODO DE JUEGO 2x2 -->
+            <div class="form-block">
+              <div class="field-head">
+                <label class="field-label">Modo de juego</label>
+                <span class="field-hint">Calibración real por modo</span>
+              </div>
+              <div class="mode-grid-2x2" id="modeGrid" role="radiogroup" aria-label="Modo de juego"></div>
+            </div>
+
+            <!-- 2. ESTILO DE ARMAS -->
+            <div class="form-block">
+              <div class="field-head">
+                <label class="field-label">Estilo de armas favoritas</label>
+              </div>
+              <div class="weapon-grid" id="weaponGrid" role="radiogroup" aria-label="Estilo de armas favoritas"></div>
+            </div>
+
+            <!-- 3. MODELO DEL CELULAR + CHIPS -->
+            <div class="form-block">
+              <div class="field-head">
+                <label for="modelInput" class="field-label">Modelo del celular</label>
+                <span class="field-hint">Verificamos pantalla, PPI y Hz en la web</span>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="modelInput"
+                  name="model"
+                  class="text-input"
+                  placeholder="Ej. Redmi Note 13 Pro, Galaxy A54, iPhone 13..."
+                  autocomplete="off"
+                  required
+                />
+                <button type="button" class="clear-input-btn" id="clearModelBtn" aria-label="Borrar modelo" hidden>×</button>
+              </div>
+              <div class="quick-chips" id="popularModelChips" aria-label="Modelos populares"></div>
+              <div class="honor-picker-box" aria-label="Línea Honor desde X7d en adelante">
+                <div class="honor-picker-head">
+                  <span class="honor-picker-label">HONOR (desde X7d en adelante)</span>
+                  <div class="honor-series-tabs" id="honorSeriesTabs" role="tablist" aria-label="Series Honor">
+                    <button type="button" class="honor-tab is-active" data-honor-series="serie_x">Serie X (X7d–X9e)</button>
+                    <button type="button" class="honor-tab" data-honor-series="serie_num_magic">400 / 500 / Magic</button>
+                    <button type="button" class="honor-tab" data-honor-series="all">Todos</button>
+                  </div>
+                </div>
+                <div class="quick-chips honor-chips" id="honorModelChips"></div>
+              </div>
+            </div>
+
+            <!-- 4. SISTEMA OPERATIVO + HZ -->
+            <div class="form-row-2">
+              <div class="form-block">
+                <label class="field-label">Sistema operativo</label>
+                <div class="segmented-2" id="osToggle" role="radiogroup" aria-label="Sistema operativo">
+                  <button type="button" class="seg-btn is-active" data-os="android" aria-checked="true" role="radio">
+                    Android
+                  </button>
+                  <button type="button" class="seg-btn" data-os="iphone" aria-checked="false" role="radio">
+                    iPhone (iOS)
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label">Tasa de refresco</label>
+                <div class="segmented-4" id="hzToggle" role="radiogroup" aria-label="Tasa de refresco">
+                  <button type="button" class="seg-btn" data-hz="60" role="radio">60 Hz</button>
+                  <button type="button" class="seg-btn" data-hz="90" role="radio">90 Hz</button>
+                  <button type="button" class="seg-btn is-active" data-hz="120" role="radio" aria-checked="true">120 Hz</button>
+                  <button type="button" class="seg-btn" data-hz="144" role="radio">144 Hz</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. RAM + PPI OPCIONAL -->
+            <div class="form-row-2">
+              <div class="form-block">
+                <div class="field-head">
+                  <label for="ramSlider" class="field-label">Memoria RAM</label>
+                  <span class="value-pill" id="ramReadout">8 GB</span>
+                </div>
+                <input type="range" id="ramSlider" min="2" max="16" step="1" value="8" class="range-slider" />
+                <div class="range-marks" aria-hidden="true">
+                  <span>2</span><span>4</span><span>6</span><span>8</span><span>12</span><span>16 GB</span>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <div class="field-head">
+                  <label for="ppiInput" class="field-label">PPI <span class="optional-tag">(opcional)</span></label>
+                </div>
+                <input
+                  type="number"
+                  id="ppiInput"
+                  name="ppi"
+                  class="text-input"
+                  min="180"
+                  max="700"
+                  placeholder="Auto web (ej. 403)"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+
+            <!-- 6. DEDOS EN EL HUD -->
+            <div class="form-block">
+              <div class="field-head">
+                <label class="field-label">Dedos en el HUD</label>
+                <span class="field-hint">Adapta posición del botón y vista previa</span>
+              </div>
+              <div class="segmented-3" id="fingersToggle" role="radiogroup" aria-label="Dedos en el HUD">
+                <button type="button" class="seg-btn is-active" data-fingers="2" role="radio" aria-checked="true">2 dedos</button>
+                <button type="button" class="seg-btn" data-fingers="3" role="radio">3 dedos</button>
+                <button type="button" class="seg-btn" data-fingers="4" role="radio">4 dedos</button>
+              </div>
+            </div>
+
+            <!-- 7. PROBLEMA AL DISPARAR -->
+            <div class="form-block">
+              <div class="field-head">
+                <label class="field-label">Problema al disparar</label>
+                <span class="field-hint">Ajusta la curva inicial de levantamiento</span>
+              </div>
+              <div class="issue-grid" id="issueGrid" role="radiogroup" aria-label="Problema al disparar"></div>
+            </div>
+
+            <div id="formErrorBox" class="inline-alert is-error" role="alert" hidden></div>
+
+            <button type="submit" class="btn-primary btn-generate" id="generateBtn">
+              <span class="btn-label">Generar sensibilidad 0–200</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+
+            <p class="form-footnote">
+              100% ajustes manuales dentro de Free Fire y opciones nativas del celular. Nunca pedimos cuenta ni contraseña.
+            </p>
+          </form>
+        </aside>
+
+        <!-- RIGHT COLUMN: RESULTADOS -->
+        <section class="results-column" id="resultsRegion" aria-live="polite">
+          <!-- INITIAL EMPTY STATE -->
+          <div id="emptyResultsState" class="tactical-card empty-state-card">
+            <div class="empty-hero-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="26" stroke="#273344" stroke-width="2" stroke-dasharray="5 5" />
+                <circle cx="32" cy="32" r="15" stroke="#14B8A6" stroke-width="2.5" />
+                <path d="M32 6V16M32 48V58M6 32H16M48 32H58" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="32" cy="32" r="3.5" fill="#F59E0B" />
+              </svg>
+            </div>
+            <h2>Listo para calibrar tu equipo</h2>
+            <p class="empty-desc">
+              Elige tu modo, estilo de armas y celular a la izquierda (o toca uno de los chips rápidos). Consultamos especificaciones reales en la web y calibramos las 6 miras en la escala actual <strong>0–200</strong>.
+            </p>
+            <div class="empty-highlights">
+              <div class="highlight-item">
+                <span class="highlight-dot is-amber"></span>
+                <div>
+                  <strong>4 modos diferenciados</strong>
+                  <p>PvP ágil, Competitivo sin temblor, BR con Vista libre 360° y DECLA rápido.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-dot is-teal"></span>
+                <div>
+                  <strong>Ajuste en vivo (+5 / -5)</strong>
+                  <p>Prueba en Modo Entrenamiento y corrige al instante si se queda en el pecho o se pasa.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-dot is-amber"></span>
+                <div>
+                  <strong>Cero humo ni mitos</strong>
+                  <p>Separamos ajustes reales de tu marca vs. mitos virales de TikTok y YouTube.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOADING STATE -->
+          <div id="loadingResultsState" class="tactical-card loading-card" hidden>
+            <div class="loader-radar" aria-hidden="true">
+              <span class="radar-ring"></span>
+              <span class="radar-core"></span>
+            </div>
+            <h2 id="loadingTitle">Verificando tu celular en la web...</h2>
+            <p id="loadingSubtitle">Buscando pantalla, PPI, Hz y referencias 0–200 para calibrar tu modo sin inventar valores.</p>
+          </div>
+
+          <!-- UNKNOWN PHONE HONESTY + MANUAL SPECS FORM -->
+          <div id="unknownPhoneState" class="tactical-card unknown-phone-card" hidden></div>
+
+          <!-- GENERATED RESULTS DASHBOARD -->
+          <div id="resultsDashboard" class="results-stack" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERFILES -->
+    <section id="tab-perfiles" class="tab-panel" aria-label="Perfiles guardados" hidden>
+      <div class="page-header-card tactical-card">
+        <div>
+          <span class="eyebrow">Guardado local · Sin cuenta ni contraseña</span>
+          <h2>Tus perfiles guardados</h2>
+          <p>Guarda distintas configuraciones para salas PvP, torneos, BR o DECLA en este dispositivo y cárgalas con un toque.</p>
+        </div>
+        <div class="profile-filters" id="profileModeFilters" role="tablist" aria-label="Filtrar perfiles por modo"></div>
+      </div>
+      <div id="profilesGrid" class="profiles-grid"></div>
+    </section>
+
+    <!-- TAB 3: GUÍA PRO -->
+    <section id="tab-guia" class="tab-panel" aria-label="Guía Pro y laboratorio de ajustes" hidden>
+      <div class="guide-stack" id="proGuideContainer"></div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+    <button type="button" class="mobile-nav-btn is-active" data-tab="generador">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+      </svg>
+      <span>Generador</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="perfiles">
+      <span class="mobile-badge-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round" />
+        </svg>
+        <span class="mobile-nav-count" id="mobileProfileCount">0</span>
+      </span>
+      <span>Perfiles</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="guia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linejoin="round" />
+      </svg>
+      <span>Guía Pro</span>
+    </button>
+  </nav>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
