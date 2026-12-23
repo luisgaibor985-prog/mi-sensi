@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mi-sensi-shell-v1';
+const CACHE_NAME = 'mi-sensi-shell-v2';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
